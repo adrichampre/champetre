@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demander une réservation · Champ'hêtre en Aubrac</title>
+<meta name="description" content="Deux locations de vacances à Nasbinals, sur l'Aubrac, en réservation directe.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">Champ'hêtre en Aubrac</a><nav><a href="index.html">Accueil</a><a href="gite.html">Le gîte (10 pers.)</a><a href="ferme.html">À la ferme (2 pers.)</a><a href="decouvrir.html">Découvrir l'Aubrac</a><a href="reserver.html" aria-current=page>Réserver</a><a class="lang" href="en/reserver.html" hreflang="en">English</a></nav></header>
+<main><section class="narrow"><h1>Demander une réservation</h1><p>Aucun paiement en ligne : nous vous répondons avec le prix et les conditions, puis vous décidez.</p><form id="booking" action="https://formsubmit.co/adrien.champredonde@gmail.com" method="post" data-ajax="https://formsubmit.co/ajax/adrien.champredonde@gmail.com" data-ok="Merci ! Votre demande est envoyée, nous vous répondons rapidement. La réservation sera confirmée après notre accord." data-error="L’envoi a échoué. Merci de nous écrire ou de nous appeler directement." data-capacity="Ce logement accueille au maximum {n} personnes."><input type="hidden" name="_subject" value="Demande de réservation (site)"><input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off"><label>Logement<select name="logement" required><option value="gite" data-max="10">Gîte Champ'hêtre (10)</option><option value="ferme" data-max="2">Gîte à la ferme (2)</option></select></label><label>Arrivée<input type="date" name="arrivee" required></label><label>Départ<input type="date" name="depart" required></label><label>Adultes<input type="number" name="adultes" min="1" max="10" value="2" required></label><label>Enfants<input type="number" name="enfants" min="0" max="9" value="0"></label><label>Nom et prénom<input name="nom" autocomplete="name" required></label><label>E-mail<input type="email" name="email" autocomplete="email" required></label><label>Téléphone<input type="tel" name="telephone" autocomplete="tel"></label><label>Message (animaux, horaires, questions…)<textarea name="message" rows="4"></textarea></label><p class="note">Vos informations servent uniquement à répondre à votre demande. <a href="mentions.html">En savoir plus</a>.</p><button class="button">Envoyer la demande</button><p id="status" role="status"></p></form><p>Par téléphone : <a href="tel:+33645362608">+33 6 45 36 26 08</a></p><p>Par e-mail : <a href="mailto:adrien.champredonde@gmail.com">adrien.champredonde@gmail.com</a></p></section></main>
+<footer><p>Champ'hêtre en Aubrac · Nasbinals, Lozère</p><p><a href="mentions.html">Mentions légales et confidentialité</a></p></footer>
+</body>
+</html>

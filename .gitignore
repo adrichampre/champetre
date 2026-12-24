@@ -1,0 +1,4 @@
+# Photos originales : elles peuvent contenir la position GPS, ne pas les publier.
+/*.jpeg
+/static/
+__pycache__/
