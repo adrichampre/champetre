@@ -1,0 +1,70 @@
+---
+import '@/styles/theme.css';
+import MobileNav from '@/components/MobileNav';
+import { asset, BRAND, CONTACT_EMAIL, CONTACT_PHONE, href, INDEXABLE, nav, translator, type Lang, type Slug } from '@/content';
+
+interface Props { lang: Lang; slug: Slug; title: string; description: string; image: string }
+const { lang, slug, title, description, image } = Astro.props;
+const t = translator(lang);
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(href(lang, slug));
+const links = nav.map((item) => ({ href: href(lang, item.slug), label: item[lang], current: item.slug === slug }));
+const booking = { href: href(lang, 'reserver'), label: t('Réserver', 'Book') };
+const language = { href: href(other, slug), label: t('English', 'Français'), lang: other };
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · {BRAND}</title>
+  <meta name="description" content={description} />
+  {!INDEXABLE && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="fr" href={absolute(href('fr', slug))} />
+  <link rel="alternate" hreflang="en" href={absolute(href('en', slug))} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={BRAND} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={absolute(image)} />
+  <meta property="og:locale" content={t('fr_FR', 'en_GB')} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f9fbfc" />
+  <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+</head>
+<body>
+  <a href="#contenu" class="bg-primary sr-only z-50 px-4 py-2 focus:not-sr-only focus:absolute">{t('Aller au contenu', 'Skip to content')}</a>
+  <header class="border-b">
+    <div class="shell flex h-18 items-center justify-between gap-4">
+      <a href={href(lang, 'index')} class="font-heading text-pasture text-2xl font-bold">{BRAND}</a>
+      <nav class="hidden items-center gap-8 lg:flex" aria-label={t('Navigation principale', 'Main navigation')}>
+        {links.map((l) => (
+          <a href={l.href} aria-current={l.current ? 'page' : undefined} class="underline-offset-8 hover:underline aria-[current=page]:underline">{l.label}</a>
+        ))}
+        <a href={language.href} hreflang={language.lang} lang={language.lang} class="text-muted-foreground underline-offset-8 hover:underline">{language.label}</a>
+        <a href={booking.href} class="cta min-h-10">{booking.label}</a>
+      </nav>
+      <div class="lg:hidden">
+        <MobileNav client:load links={links} booking={booking} language={language} labels={{ open: t('Ouvrir le menu', 'Open menu'), close: t('Fermer le menu', 'Close menu'), title: 'Menu' }} />
+      </div>
+    </div>
+  </header>
+  <main id="contenu"><slot /></main>
+  <footer class="bg-basalt mt-24 py-14 text-white">
+    <div class="shell flex flex-col justify-between gap-8 md:flex-row">
+      <div>
+        <p class="font-heading text-2xl font-bold">{BRAND}</p>
+        <p>Nasbinals, Lozère</p>
+      </div>
+      <ul class="space-y-1">
+        <li><a class="underline-offset-4 hover:underline" href={`tel:${CONTACT_PHONE.replaceAll(' ', '')}`}>{CONTACT_PHONE}</a></li>
+        <li><a class="break-all underline-offset-4 hover:underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+        <li><a class="underline underline-offset-4" href={href(lang, 'mentions')}>{t('Mentions légales et confidentialité', 'Legal notice and privacy')}</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

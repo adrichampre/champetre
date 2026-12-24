@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/alegreya/500.css";
+@import "@fontsource/alegreya/700.css";
+@import "@fontsource/alegreya-sans/400.css";
+@import "@fontsource/alegreya-sans/500.css";
+@import "@fontsource/alegreya-sans/700.css";
+
+@theme inline {
+  --font-sans: 'Alegreya Sans', sans-serif;
+  --font-heading: 'Alegreya', serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-pasture: var(--pasture);
+  --color-basalt: var(--basalt);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Couleurs du plateau : ciel clair, basalte, pâturage et jaune gentiane. */
+:root {
+  --background: oklch(0.99 0.003 230);
+  --foreground: oklch(0.25 0.022 245);
+  --popover: oklch(1 0 0);
+  --primary: oklch(0.86 0.155 92);
+  --secondary: oklch(0.955 0.012 230);
+  --muted-foreground: oklch(0.46 0.022 245);
+  --destructive: oklch(0.52 0.2 27);
+  --border: oklch(0.89 0.012 235);
+  --input: oklch(0.7 0.02 240);
+  --ring: oklch(0.45 0.08 150);
+  --pasture: oklch(0.4 0.075 150);
+  --basalt: oklch(0.26 0.025 200);
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/60; }
+  html { @apply font-sans scroll-smooth; }
+  body { @apply bg-background text-foreground text-lg leading-relaxed; }
+  h1, h2, h3 { @apply font-heading text-balance leading-tight; }
+  h1 { @apply text-5xl font-medium md:text-7xl; }
+  h2 { @apply text-3xl font-medium md:text-5xl; }
+  h3 { @apply text-2xl font-bold; }
+  p, li { @apply text-pretty; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  ::selection { background: var(--primary); color: var(--foreground); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .link { @apply text-pasture underline underline-offset-4 hover:no-underline; }
+  .cta { @apply bg-primary text-foreground hover:bg-primary/80 inline-flex min-h-12 items-center justify-center rounded-sm px-6 font-bold; }
+}

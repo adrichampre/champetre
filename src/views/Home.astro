@@ -1,0 +1,60 @@
+---
+import Photo from '@/components/Photo.astro';
+import { BlurFade } from '@/components/ui/blur-fade';
+import { href, rentals, translator, type Lang } from '@/content';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = translator(lang);
+const steps = [
+  [t('Vous envoyez vos dates', 'Send us your dates'), t('Avec le nombre de voyageurs, depuis le formulaire ou par téléphone.', 'With the number of guests, using the form or by phone.')],
+  [t('Nous vous répondons', 'We reply'), t('Disponibilité, prix et conditions de location.', 'Availability, price and rental terms.')],
+  [t('Vous décidez', 'You decide'), t('La réservation est confirmée quand nous sommes d’accord. Aucun paiement en ligne.', 'The booking is confirmed once we both agree. No online payment.')],
+];
+---
+<Photo name="aubrac-plateau" alt={t("Vaches Aubrac sur le plateau, près de Rieutort", 'Aubrac cattle on the plateau near Rieutort')} class="h-[58dvh] min-h-72" eager />
+
+<BlurFade client:load direction="up" duration={0.6} blur="4px">
+  <section class="shell grid gap-6 pt-6 md:grid-cols-12 md:pt-10" data-reveal>
+    <h1 class="md:col-span-7">{t("Deux gîtes à Nasbinals, sur l'Aubrac", 'Two places to stay on the Aubrac plateau')}</h1>
+    <div class="space-y-5 md:col-span-5 md:pt-3">
+      <p class="text-xl">{t('Un gîte au village de Nasbinals et un logement à la ferme, à réserver directement auprès de vos hôtes.', 'A house in the village of Nasbinals and a flat on the farm, booked directly with your hosts.')}</p>
+      <a href={href(lang, 'reserver')} class="cta">{t('Demander une réservation', 'Request a booking')}</a>
+    </div>
+  </section>
+</BlurFade>
+<noscript><style>[data-reveal] { opacity: 1 !important; } div:has(> [data-reveal]) { opacity: 1 !important; filter: none !important; transform: none !important; }</style></noscript>
+
+{Object.values(rentals).map((r, i) => (
+  <section class="shell mt-24 grid items-center gap-8 md:grid-cols-12 md:gap-12">
+    <a href={href(lang, r.slug)} tabindex="-1" aria-hidden="true" class:list={['md:col-span-7', i % 2 && 'md:order-2']}>
+      <Photo name={r.cover} alt="" class="aspect-4/3 rounded-sm" sizes="(min-width: 768px) 58vw, 100vw" />
+    </a>
+    <div class="md:col-span-5">
+      <h2>{t(...r.name)}</h2>
+      <p class="mt-4">{t(...r.summary)}</p>
+      <dl class="mt-6 grid grid-cols-2 gap-x-6 border-y py-4 tabular-nums">
+        {r.facts.map(([label, value]) => (
+          <div class="flex justify-between gap-3 py-1"><dt class="text-muted-foreground">{t(...label)}</dt><dd class="font-bold">{t(...value)}</dd></div>
+        ))}
+      </dl>
+      <p class="mt-4"><a class="link" href={href(lang, r.slug)}>{t('Voir les photos et les équipements', 'See photos and amenities')}<span class="sr-only"> : {t(...r.name)}</span></a></p>
+    </div>
+  </section>
+))}
+
+<section class="mt-28">
+  <Photo name="ferme-vue-aerienne" alt={t("La ferme et ses prés, vus du ciel", 'The farm and its meadows from above')} class="h-[50dvh] min-h-64" />
+</section>
+
+<section class="shell mt-20">
+  <h2 class="max-w-2xl">{t('Réserver en direct', 'Booking direct')}</h2>
+  <ol class="mt-10 grid gap-10 md:grid-cols-3">
+    {steps.map(([title, text], i) => (
+      <li class="border-t pt-4">
+        <span class="font-heading text-pasture text-4xl" aria-hidden="true">{i + 1}</span>
+        <h3 class="mt-2">{title}</h3>
+        <p class="mt-1">{text}</p>
+      </li>
+    ))}
+  </ol>
+</section>

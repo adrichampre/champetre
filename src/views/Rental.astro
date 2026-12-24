@@ -1,0 +1,66 @@
+---
+import { getImage } from 'astro:assets';
+import Gallery from '@/components/Gallery';
+import Photo from '@/components/Photo.astro';
+import { href, rentals, translator, type Lang } from '@/content';
+import { photo } from '@/photos';
+
+const { lang, rental } = Astro.props as { lang: Lang; rental: 'gite' | 'ferme' };
+const t = translator(lang);
+const r = rentals[rental];
+const bookingHref = `${href(lang, 'reserver')}?logement=${rental}`;
+const photos = await Promise.all(r.photos.map(async ([file, caption]) => {
+  const source = photo(file);
+  const [full, thumb, small] = await Promise.all(
+    [1600, 800, 480].map((width) => getImage({ src: source, width: Math.min(width, source.width), format: 'webp', quality: 75 })),
+  );
+  return { full: full.src, thumb: thumb.src, srcSet: `${small.src} 480w, ${thumb.src} 800w`, caption: t(...caption) };
+}));
+---
+<Photo name={r.cover} alt={t(...r.name)} class="h-[58dvh] min-h-72" eager />
+
+<section class="shell grid gap-8 pt-8 md:grid-cols-12 md:gap-12 md:pt-12">
+  <div class="md:col-span-7">
+    <h1>{t(...r.name)}</h1>
+    <p class="mt-6 text-xl">{t(...r.summary)}</p>
+    <p class="mt-4">{t(...r.description)}</p>
+  </div>
+  <div class="md:col-span-5">
+    <dl class="divide-y border-y tabular-nums">
+      {r.facts.map(([label, value]) => (
+        <div class="flex justify-between py-2"><dt class="text-muted-foreground">{t(...label)}</dt><dd class="font-bold">{t(...value)}</dd></div>
+      ))}
+    </dl>
+    <p class="mt-4">
+      <strong>{t(...r.rating.score)}/5</strong> {t(`sur ${r.rating.reviews} avis de voyageurs sur Airbnb (décembre 2026)`, `from ${r.rating.reviews} guest reviews on Airbnb (December 2026)`)}
+    </p>
+    <a href={bookingHref} class="cta mt-5 w-full">{t('Demander une réservation', 'Request a booking')}</a>
+  </div>
+</section>
+
+<section class="shell mt-24">
+  <h2 class="mb-8">{t('Les lieux en images', 'A look inside')}</h2>
+  <Gallery client:visible photos={photos} labels={{ title: t(...r.name), close: t('Fermer', 'Close'), previous: t('Photo précédente', 'Previous photo'), next: t('Photo suivante', 'Next photo') }} />
+</section>
+
+<section class="shell mt-24">
+  <h2 class="mb-8">{t('Équipements', 'Amenities')}</h2>
+  <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none">
+    {r.amenities.map(([group, items]) => (
+      <div class="border-t pt-3">
+        <h3>{t(...group)}</h3>
+        <ul class="mt-2 space-y-1">{items.map((item) => <li>{t(...item)}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="bg-secondary mt-24 py-16">
+  <div class="shell grid items-center gap-6 md:grid-cols-[1fr_auto]">
+    <div>
+      <h2>{t('Tarifs et disponibilités', 'Rates and availability')}</h2>
+      <p class="mt-3 max-w-xl">{t('Indiquez-nous vos dates : nous vous répondons avec la disponibilité, le prix et les conditions, sans engagement de votre part.', 'Send us your dates: we will reply with availability, price and terms, with no commitment on your side.')}</p>
+    </div>
+    <a href={bookingHref} class="cta">{t('Demander une réservation', 'Request a booking')}</a>
+  </div>
+</section>

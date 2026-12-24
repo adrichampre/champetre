@@ -1,0 +1,44 @@
+---
+import Photo from '@/components/Photo.astro';
+import { href, translator, type Lang } from '@/content';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = translator(lang);
+const places = [
+  { photo: 'aubrac-cascade', title: t('La cascade du Déroc', 'Déroc waterfall'), text: t("Une chute d'eau au milieu des orgues de basalte, tout près de Nasbinals.", 'A waterfall among basalt columns, very close to Nasbinals.') },
+  { photo: 'aubrac-lac', title: t("Les lacs de l'Aubrac", 'The Aubrac lakes'), text: t('Saint-Andéol, Souveyrols, Salhiens : des lacs naturels posés sur le plateau.', 'Saint-Andéol, Souveyrols, Salhiens: natural lakes set on the plateau.') },
+  { photo: 'aubrac-hiver', title: t("L'hiver sur le plateau", 'Winter on the plateau'), text: t('Raquettes et ski de fond lorsque la neige est là.', 'Snowshoeing and cross-country skiing when there is snow.') },
+];
+const more = [
+  t('Randonner sur les GR, dont le GR65 vers Saint-Jacques-de-Compostelle', 'Walk the long-distance trails, including the GR65 to Santiago de Compostela'),
+  t("Visiter l'église romane de Nasbinals", 'Visit the Romanesque church of Nasbinals'),
+  t('Déguster un aligot dans un buron, ancienne maison de berger', "Taste aligot in a buron, an old shepherds' hut"),
+  t("Goûter la viande d'Aubrac, la charcuterie et le pain du village", 'Enjoy Aubrac beef, local cured meats and village bread'),
+];
+---
+<Photo name="aubrac-buron" alt={t("Troupeau de vaches Aubrac près d'un buron", "Aubrac cattle near a shepherds' hut")} class="h-[58dvh] min-h-72" eager />
+
+<section class="shell pt-8 md:pt-12">
+  <h1>{t("Autour de Nasbinals", 'Around Nasbinals')}</h1>
+  <p class="mt-6 max-w-2xl text-xl">{t("Grands espaces, lacs, vaches Aubrac et burons : voici par où commencer.", "Wide open spaces, lakes, Aubrac cattle and shepherds' huts: here is where to start.")}</p>
+</section>
+
+{places.map((place, i) => (
+  <section class="shell mt-20 grid items-center gap-8 md:grid-cols-12 md:gap-12">
+    <div class:list={['md:col-span-8', i % 2 && 'md:order-2']}>
+      <Photo name={place.photo} alt={place.title} class="aspect-3/2 rounded-sm" sizes="(min-width: 768px) 66vw, 100vw" />
+    </div>
+    <div class="md:col-span-4">
+      <h2>{place.title}</h2>
+      <p class="mt-3">{place.text}</p>
+    </div>
+  </section>
+))}
+
+<section class="shell mt-24">
+  <h2>{t('À faire aussi', 'More to do')}</h2>
+  <ul class="mt-8 divide-y border-y text-xl">
+    {more.map((item) => <li class="py-4">{item}</li>)}
+  </ul>
+  <a href={href(lang, 'reserver')} class="cta mt-10">{t('Demander une réservation', 'Request a booking')}</a>
+</section>

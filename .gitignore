@@ -2,3 +2,10 @@
 /*.jpeg
 /static/
 __pycache__/
+node_modules/
+dist/
+.astro/
+.impeccable/
+# Outils de conception installés localement (voir README).
+/.github/skills/
+/.github/agents/

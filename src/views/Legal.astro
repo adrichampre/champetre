@@ -1,0 +1,24 @@
+---
+import { credits, translator, type Lang } from '@/content';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = translator(lang);
+---
+<section class="shell pt-10 md:pt-16">
+  <div class="max-w-2xl space-y-4">
+    <h1 class="mb-8">{t('Mentions légales et confidentialité', 'Legal notice and privacy')}</h1>
+    <h2>{t('Éditeur', 'Publisher')}</h2>
+    <p>{t('Coryne, loueuse des deux hébergements à Nasbinals (Lozère).', 'Coryne, owner of both rentals in Nasbinals (Lozère, France).')}</p>
+    <h2 class="pt-6">{t('Hébergeur', 'Host')}</h2>
+    <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (GitHub Pages)</p>
+    <h2 class="pt-6">{t('Données personnelles', 'Personal data')}</h2>
+    <p>{t("Les informations saisies dans le formulaire de réservation sont transmises par e-mail à l'éditeur au moyen du service FormSubmit, et servent uniquement à traiter votre demande. Vous pouvez demander leur consultation, leur correction ou leur suppression en nous écrivant. Ce site ne dépose pas de cookies et n'utilise pas d'outil de mesure d'audience. L'hébergeur peut enregistrer des données techniques de connexion.", 'Details entered in the booking form are emailed to the publisher through the FormSubmit service and are only used to handle your request. You may ask to see, correct or delete them by writing to us. This site sets no cookies and uses no analytics. The host may log technical connection data.')}</p>
+    <h2 class="pt-6">{t('Crédits photos', 'Photo credits')}</h2>
+    <p>{t('Photos des logements : les propriétaires. Paysages (redimensionnés), via Wikimedia Commons :', 'Rental photos: the owners. Landscapes (resized), via Wikimedia Commons:')}</p>
+    <ul class="list-disc pl-5">
+      {Object.values(credits).map((c) => (
+        <li><a class="link" href={c.source}>{c.author}</a>, <a class="link" href={c.licenceUrl}>{c.licence}</a></li>
+      ))}
+    </ul>
+  </div>
+</section>
