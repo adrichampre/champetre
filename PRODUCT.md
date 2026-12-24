@@ -27,7 +27,7 @@ on the farm itself, 4 km away at 1,200 m.
 
 ## Capabilities and Constraints
 
-- Booking request form sent by e-mail (FormSubmit). No payment, no availability calendar yet.
+- Booking request form sent by e-mail (Web3Forms). No payment, no availability calendar yet.
 - Indicative prices come from the Gîtes de France and Airbnb listings; deposit, cancellation terms,
   registration number and full legal identity are not yet known.
 - Owners have no technical skills. Running cost must stay close to zero.

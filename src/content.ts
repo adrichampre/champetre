@@ -1,7 +1,12 @@
 // Tous les textes du site. Chaque texte est donné en français puis en anglais.
 
-/** Destinataire des demandes de réservation (adresse de test). */
+/** Adresse affichée sur le site et utilisée par le bouton de secours (adresse de test). */
 export const CONTACT_EMAIL = 'adrien.champredonde@gmail.com';
+/**
+ * Clé Web3Forms (publique par conception). Elle détermine l'adresse qui reçoit les demandes :
+ * pour changer de destinataire, créer une nouvelle clé sur https://web3forms.com avec la nouvelle adresse.
+ */
+export const WEB3FORMS_KEY = '1ac0d389-0f18-4a39-a421-b6ca9fc11881';
 export const CONTACT_PHONE = '+33 6 45 36 26 08';
 /** Passer à true une fois le site complet, pour qu'il apparaisse dans Google. */
 export const INDEXABLE = false;

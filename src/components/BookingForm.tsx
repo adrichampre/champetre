@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
-import { rentals, translator, type Lang } from '@/content';
+import { rentals, translator, WEB3FORMS_KEY, type Lang } from '@/content';
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
@@ -69,18 +69,18 @@ export default function BookingForm({ lang, email, privacyHref }: { lang: Lang; 
     setStatus('sending');
     const data = new FormData(form);
     // Solution de secours : la même demande, prête à envoyer depuis la messagerie du visiteur.
-    const lines = [...data].filter(([key, value]) => !key.startsWith('_') && value).map(([key, value]) => `${key} : ${value}`);
+    const technical = ['access_key', 'subject', 'from_name', 'botcheck'];
+    const lines = [...data].filter(([key, value]) => !technical.includes(key) && value).map(([key, value]) => `${key} : ${value}`);
     setMailto(`mailto:${email}?subject=${encodeURIComponent('Demande de réservation')}&body=${encodeURIComponent(lines.join('\n'))}`);
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: data,
-        signal: AbortSignal.timeout(60_000),
+        signal: AbortSignal.timeout(30_000),
       });
-      // FormSubmit répond 200 avec success "false" tant que l'adresse n'est pas activée.
       const result = await response.json();
-      if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
+      if (!response.ok || !result.success) throw new Error(result.message);
       setStatus('sent');
       form.reset();
       setRange(undefined);
@@ -100,8 +100,10 @@ export default function BookingForm({ lang, email, privacyHref }: { lang: Lang; 
 
   return (
     <form onSubmit={submit} className="grid gap-6 sm:grid-cols-2">
-      <input type="hidden" name="_subject" value="Demande de réservation (site)" />
-      <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
+      <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+      <input type="hidden" name="subject" value="Demande de réservation (site)" />
+      <input type="hidden" name="from_name" value="Site Champ'hêtre" />
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
       <input type="hidden" name="arrivee" value={range?.from ? range.from.toLocaleDateString('fr-FR') : ''} />
       <input type="hidden" name="depart" value={range?.to ? range.to.toLocaleDateString('fr-FR') : ''} />
 

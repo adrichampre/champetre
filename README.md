@@ -24,8 +24,9 @@ npm run deploy
 
 ## Formulaire de réservation
 
-Il utilise [FormSubmit](https://formsubmit.co). Au tout premier envoi, un e-mail d'activation arrive
-à `CONTACT_EMAIL` : cliquer sur le lien, puis refaire un essai.
+Il utilise [Web3Forms](https://web3forms.com), avec la clé `WEB3FORMS_KEY` de `src/content.ts`.
+Les demandes arrivent à l'adresse qui a servi à créer la clé : pour changer de destinataire, créer une
+nouvelle clé avec la nouvelle adresse, et mettre aussi à jour `CONTACT_EMAIL`.
 
 ## Skills de design (Copilot)
 
