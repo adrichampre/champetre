@@ -52,6 +52,7 @@ if (form) {
     e.preventDefault();
     const button = form.querySelector('button');
     button.disabled = true;
+    status.textContent = form.dataset.sending;
     try {
       const response = await fetch(form.dataset.ajax, {
         method: 'POST',
