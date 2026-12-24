@@ -17,7 +17,7 @@ const photos = await Promise.all(r.photos.map(async ([file, caption]) => {
   return { full: full.src, thumb: thumb.src, srcSet: `${small.src} 480w, ${thumb.src} 800w`, caption: t(...caption) };
 }));
 ---
-<Photo name={r.cover} alt={t(...r.name)} class="h-[58dvh] min-h-72" eager />
+<Photo name={r.cover} alt={t(...r.name)} class="hero-photo" eager />
 
 <section class="shell grid gap-8 pt-8 md:grid-cols-12 md:gap-12 md:pt-12">
   <div class="md:col-span-7">
@@ -32,11 +32,23 @@ const photos = await Promise.all(r.photos.map(async ([file, caption]) => {
       ))}
     </dl>
     <p class="mt-4">
-      <strong>{t(...r.rating.score)}/5</strong> {t(`sur ${r.rating.reviews} avis de voyageurs sur Airbnb (décembre 2026)`, `from ${r.rating.reviews} guest reviews on Airbnb (December 2026)`)}
+      <strong>{t(...r.rating.score)}/5</strong> {t(...r.rating.sources)}
     </p>
+    <p class="font-heading mt-4 text-2xl font-bold tabular-nums"><a class="underline-offset-4 hover:underline" href="#tarifs">{t(...r.price.headline)}</a></p>
     <a href={bookingHref} class="cta mt-5 w-full">{t('Demander une réservation', 'Request a booking')}</a>
   </div>
 </section>
+
+{r.rooms && (
+  <section class="shell mt-24">
+    <h2 class="mb-8">{t('Les chambres et les pièces', 'Bedrooms and rooms')}</h2>
+    <dl class="divide-y border-y">
+      {r.rooms.map(([place, content]) => (
+        <div class="grid gap-1 py-3 sm:grid-cols-[12rem_1fr]"><dt class="text-muted-foreground">{t(...place)}</dt><dd>{t(...content)}</dd></div>
+      ))}
+    </dl>
+  </section>
+)}
 
 <section class="shell mt-24">
   <h2 class="mb-8">{t('Les lieux en images', 'A look inside')}</h2>
@@ -55,12 +67,18 @@ const photos = await Promise.all(r.photos.map(async ([file, caption]) => {
   </div>
 </section>
 
-<section class="bg-secondary mt-24 py-16">
-  <div class="shell grid items-center gap-6 md:grid-cols-[1fr_auto]">
-    <div>
+<section id="tarifs" class="bg-secondary mt-24 py-16">
+  <div class="shell grid gap-8 md:grid-cols-12 md:gap-12">
+    <div class="md:col-span-5">
       <h2>{t('Tarifs et disponibilités', 'Rates and availability')}</h2>
-      <p class="mt-3 max-w-xl">{t('Indiquez-nous vos dates : nous vous répondons avec la disponibilité, le prix et les conditions, sans engagement de votre part.', 'Send us your dates: we will reply with availability, price and terms, with no commitment on your side.')}</p>
+      <p class="font-heading mt-5 text-3xl font-bold tabular-nums">{t(...r.price.headline)}</p>
     </div>
-    <a href={bookingHref} class="cta">{t('Demander une réservation', 'Request a booking')}</a>
+    <div class="md:col-span-7">
+      <ul class="divide-y border-y tabular-nums">
+        {r.price.details.map((detail) => <li class="py-3">{t(...detail)}</li>)}
+      </ul>
+      <p class="mt-4">{t("Prix indicatifs relevés sur les annonces en décembre 2026. Indiquez-nous vos dates : nous vous confirmons le prix, la disponibilité et les conditions, sans engagement de votre part.", 'Indicative prices taken from our listings in December 2026. Send us your dates: we confirm price, availability and terms, with no commitment on your side.')}</p>
+      <a href={bookingHref} class="cta mt-5">{t('Demander une réservation', 'Request a booking')}</a>
+    </div>
   </div>
 </section>

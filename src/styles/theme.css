@@ -71,5 +71,7 @@
 @layer components {
   .shell { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
   .link { @apply text-pasture underline underline-offset-4 hover:no-underline; }
+  /* En portrait, la photo garde son format paysage au lieu d'être recadrée en hauteur. */
+  .hero-photo { @apply h-[58dvh] min-h-72 portrait:aspect-3/2 portrait:h-auto portrait:min-h-0; }
   .cta { @apply bg-primary text-foreground hover:bg-primary/80 inline-flex min-h-12 items-center justify-center rounded-sm px-6 font-bold; }
 }

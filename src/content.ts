@@ -23,24 +23,29 @@ export const nav: { slug: Slug; fr: string; en: string }[] = [
   { slug: 'decouvrir', fr: "L'Aubrac", en: 'Aubrac' },
 ];
 
-export const credits: Record<string, { author: string; licence: string; licenceUrl: string; source: string }> = {
+export const credits: Record<string, { title: Pair; author: string; licence: string; licenceUrl: string; source: string }> = {
   'aubrac-plateau': {
+    title: ['Vaches sur le plateau (accueil)', 'Cattle on the plateau (home page)'],
     author: 'Pline', licence: 'CC BY-SA 3.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     source: 'https://commons.wikimedia.org/wiki/File:Plateau-de-l%27Aubrac-pres-de-Rieutort-DSC_0751.jpg',
   },
   'aubrac-buron': {
+    title: ['Troupeau près d’un buron', 'Herd near a buron'],
     author: 'Wikimedia Commons', licence: 'CC BY-SA 3.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     source: 'https://commons.wikimedia.org/wiki/File:Aubrac,_cows_near_a_buron.jpg',
   },
   'aubrac-cascade': {
+    title: ['Cascade du Déroc', 'Déroc waterfall'],
     author: 'Rémih', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     source: 'https://commons.wikimedia.org/wiki/File:Cascade_du_D%C3%A9roc.jpg',
   },
   'aubrac-lac': {
+    title: ['Lac de Saint-Andéol', 'Lake Saint-Andéol'],
     author: 'Krzysztof Golik', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     source: 'https://commons.wikimedia.org/wiki/File:Lac_de_Saint-And%C3%A9ol_02.jpg',
   },
   'aubrac-hiver': {
+    title: ['Route des lacs en hiver', 'Lake road in winter'],
     author: 'Jmp48', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     source: 'https://commons.wikimedia.org/wiki/File:Route_des_lacs.jpg',
   },
@@ -53,7 +58,10 @@ export type Rental = {
   name: Pair;
   cover: string;
   capacity: number;
-  rating: { score: Pair; reviews: number };
+  rating: { score: Pair; sources: Pair };
+  /** Prix indicatif relevé sur les annonces, puis conditions pratiques. */
+  price: { headline: Pair; details: Pair[] };
+  rooms?: [place: Pair, content: Pair][];
   facts: [label: Pair, value: Pair][];
   summary: Pair;
   description: Pair;
@@ -67,12 +75,37 @@ export const rentals: Record<'gite' | 'ferme', Rental> = {
     name: ["Gîte Champ'hêtre", "Champ'hêtre house"],
     cover: 'gite-facade',
     capacity: 10,
-    rating: { score: ['5', '5'], reviews: 52 },
+    rating: {
+      score: ['5', '5'],
+      sources: [
+        'sur 52 avis Airbnb et 17 avis Gîtes de France (décembre 2026)',
+        'from 52 Airbnb reviews and 17 Gîtes de France reviews (December 2026)',
+      ],
+    },
+    price: {
+      headline: ['À partir de 932 € la semaine', 'From €932 per week'],
+      details: [
+        ['Week-end : par exemple 676 € les 2 nuits pour 10 personnes, du 4 au 6 juin 2027', 'Weekend: for example €676 for 2 nights for 10 guests, 4 to 6 June 2027'],
+        ['Chauffage, électricité, draps, linge de toilette et de table compris', 'Heating, electricity, bed linen, towels and table linen included'],
+        ['Ménage de fin de séjour : 70 €, à régler sur place', 'End-of-stay cleaning: €70, paid on site'],
+        ['Arrivée à partir de 16 h, départ avant 11 h', 'Check-in from 4 pm, check-out before 11 am'],
+      ],
+    },
+    rooms: [
+      [['Rez-de-chaussée', 'Ground floor'], ['Séjour, cuisine, salon, WC, buanderie', 'Dining room, kitchen, living room, toilet, laundry room']],
+      [['1er étage', 'First floor'], ["Une chambre avec un lit de 160 cm, salle d'eau et WC", 'One bedroom with a 160 cm bed, shower room and toilet']],
+      [['2e étage', 'Second floor'], ['Une chambre avec un lit de 140 cm', 'One bedroom with a 140 cm bed']],
+      [['2e étage', 'Second floor'], ['Une chambre avec deux lits de 90 cm', 'One bedroom with two 90 cm beds']],
+      [['2e étage', 'Second floor'], ['Une chambre avec un lit de 160 cm, un lit de 90 cm, un lavabo et une mezzanine avec deux lits de 90 cm', 'One bedroom with a 160 cm bed, a 90 cm bed, a washbasin and a mezzanine with two 90 cm beds']],
+      [['Palier', 'Landing'], ["Une salle d'eau et un WC séparé", 'A shower room and a separate toilet']],
+    ],
     facts: [
       [['Voyageurs', 'Guests'], ['10', '10']],
       [['Chambres', 'Bedrooms'], ['4', '4']],
       [['Lits', 'Beds'], ['8', '8']],
       [['Salles de bain', 'Bathrooms'], ['2,5', '2.5']],
+      [['Surface', 'Floor area'], ['110 m²', '110 m²']],
+      [['Gîtes de France', 'Gîtes de France'], ['3 épis', '3 épis']],
     ],
     summary: [
       'Une maison de pierre au village de Nasbinals, avec les commerces à pied.',
@@ -100,9 +133,9 @@ export const rentals: Record<'gite' | 'ferme', Rental> = {
       ['gite-vue', ['Vue depuis le gîte, en hiver', 'Winter view from the house']],
     ],
     amenities: [
-      [['Cuisine', 'Kitchen'], [['Cuisine équipée', 'Fitted kitchen'], ['Appareil à raclette pour 8', 'Raclette machine for 8']]],
-      [['Confort', 'Comfort'], [['Wi-Fi', 'Wi-Fi'], ['Télévision', 'TV'], ['Lave-linge et sèche-linge', 'Washer and dryer']]],
-      [['Dehors', 'Outdoors'], [['Jardin et patio', 'Garden and patio'], ['Stationnement gratuit sur place', 'Free on-site parking'], ['Animaux acceptés', 'Pets welcome']]],
+      [['Cuisine', 'Kitchen'], [['Cuisine équipée', 'Fitted kitchen'], ['Lave-vaisselle', 'Dishwasher'], ['Micro-ondes et congélateur', 'Microwave and freezer'], ['Appareil à raclette pour 8', 'Raclette machine for 8']]],
+      [['Confort', 'Comfort'], [['Poêle à bois et chauffage central', 'Wood stove and central heating'], ['Wi-Fi', 'Wi-Fi'], ['Télévision et lecteur DVD', 'TV and DVD player'], ['Lave-linge et sèche-linge', 'Washer and dryer']]],
+      [['Dehors', 'Outdoors'], [['Cour fermée et terrasse couverte', 'Enclosed yard and covered terrace'], ['Barbecue et salon de jardin', 'Barbecue and garden furniture'], ['Stationnement gratuit sur place', 'Free on-site parking'], ['Animaux acceptés', 'Pets welcome']]],
       [['En famille', 'For families'], [['Table de ping-pong, baby-foot', 'Table tennis, table football'], ['Lego et jeux de société', 'Lego and board games'], ['Lit parapluie, chaise haute, baignoire bébé', 'Travel cot, high chair, baby bath']]],
     ],
   },
@@ -111,7 +144,18 @@ export const rentals: Record<'gite' | 'ferme', Rental> = {
     name: ['Le gîte à la ferme', 'The farm flat'],
     cover: 'ferme-maison',
     capacity: 2,
-    rating: { score: ['4,97', '4.97'], reviews: 152 },
+    rating: {
+      score: ['4,97', '4.97'],
+      sources: ['sur 152 avis Airbnb (décembre 2026)', 'from 152 Airbnb reviews (December 2026)'],
+    },
+    price: {
+      headline: ['Par exemple 157 € les 2 nuits', 'For example €157 for 2 nights'],
+      details: [
+        ['Exemple relevé pour 2 personnes, du 4 au 6 juin 2027', 'Example for 2 guests, 4 to 6 June 2027'],
+        ['Linge de lit et de toilette compris', 'Bed linen and towels included'],
+        ['Arrivée entre 15 h et 21 h, départ avant 11 h', 'Check-in from 3 pm to 9 pm, check-out before 11 am'],
+      ],
+    },
     facts: [
       [['Voyageurs', 'Guests'], ['2', '2']],
       [['Lit double', 'Double bed'], ['160 cm', '160 cm']],

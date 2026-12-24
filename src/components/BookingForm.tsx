@@ -37,6 +37,7 @@ export default function BookingForm({ lang, email, privacyHref }: { lang: Lang; 
   const [errors, setErrors] = useState<{ dates?: string; guests?: string }>({});
   const [status, setStatus] = useState<Status>('idle');
   const [months, setMonths] = useState(1);
+  const [mailto, setMailto] = useState('');
 
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get('logement');
@@ -66,11 +67,16 @@ export default function BookingForm({ lang, email, privacyHref }: { lang: Lang; 
     }
 
     setStatus('sending');
+    const data = new FormData(form);
+    // Solution de secours : la même demande, prête à envoyer depuis la messagerie du visiteur.
+    const lines = [...data].filter(([key, value]) => !key.startsWith('_') && value).map(([key, value]) => `${key} : ${value}`);
+    setMailto(`mailto:${email}?subject=${encodeURIComponent('Demande de réservation')}&body=${encodeURIComponent(lines.join('\n'))}`);
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: new FormData(form),
+        body: data,
+        signal: AbortSignal.timeout(60_000),
       });
       // FormSubmit répond 200 avec success "false" tant que l'adresse n'est pas activée.
       const result = await response.json();
@@ -89,7 +95,7 @@ export default function BookingForm({ lang, email, privacyHref }: { lang: Lang; 
     idle: '',
     sending: t('Envoi en cours, merci de patienter…', 'Sending, please wait…'),
     sent: t('Merci, votre demande est envoyée. La réservation sera confirmée après notre accord.', 'Thank you, your request has been sent. The booking is confirmed only once we accept it.'),
-    failed: t("L'envoi a échoué. Écrivez-nous ou appelez-nous : les coordonnées sont en bas de page.", 'Sending failed. Please email or call us: our details are at the bottom of the page.'),
+    failed: t("L'envoi a échoué. Envoyez la demande par e-mail, ou appelez-nous.", 'Sending failed. Send your request by email, or call us.'),
   }[status];
 
   return (
@@ -166,7 +172,12 @@ export default function BookingForm({ lang, email, privacyHref }: { lang: Lang; 
         <Button type="submit" disabled={status === 'sending'} className="text-foreground h-12 px-6 text-lg font-bold">
           {t('Envoyer la demande', 'Send request')}
         </Button>
-        <p role="status" className={message ? 'bg-secondary mt-4 rounded-sm px-4 py-3' : ''}>{message}</p>
+        <p role="status" className={message ? 'bg-secondary mt-4 rounded-sm px-4 py-3' : ''}>
+          {message}
+          {status === 'failed' && (
+            <a href={mailto} className="link mt-2 block">{t('Envoyer ma demande par e-mail', 'Send my request by email')}</a>
+          )}
+        </p>
       </div>
     </form>
   );

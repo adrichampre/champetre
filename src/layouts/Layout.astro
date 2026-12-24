@@ -63,6 +63,7 @@ const language = { href: href(other, slug), label: t('English', 'Français'), la
         <li><a class="underline-offset-4 hover:underline" href={`tel:${CONTACT_PHONE.replaceAll(' ', '')}`}>{CONTACT_PHONE}</a></li>
         <li><a class="break-all underline-offset-4 hover:underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
         <li><a class="underline underline-offset-4" href={href(lang, 'mentions')}>{t('Mentions légales et confidentialité', 'Legal notice and privacy')}</a></li>
+        <li><a class="underline underline-offset-4" href={`${href(lang, 'mentions')}#photos`}>{t('Crédits photos', 'Photo credits')}</a></li>
       </ul>
     </div>
   </footer>

@@ -1,18 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import { photo } from '@/photos';
-import { credits } from '@/content';
 
-interface Props { name: string; alt: string; class?: string; sizes?: string; eager?: boolean; caption?: boolean }
-const { name, alt, class: className, sizes = '100vw', eager = false, caption = true } = Astro.props;
-const credit = caption ? credits[name] : undefined;
+interface Props { name: string; alt: string; class?: string; sizes?: string; eager?: boolean }
+const { name, alt, class: className, sizes = '100vw', eager = false } = Astro.props;
 ---
-<figure>
-  <Image src={photo(name)} alt={alt} widths={[480, 800, 1200, 1600]} sizes={sizes} quality={75}
-    loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} class:list={['w-full object-cover', className]} />
-  {credit && (
-    <figcaption class="text-muted-foreground px-5 pt-1 text-right text-sm">
-      Photo : <a class="underline" href={credit.source}>{credit.author}</a>, <a class="underline" href={credit.licenceUrl}>{credit.licence}</a>
-    </figcaption>
-  )}
-</figure>
+<Image src={photo(name)} alt={alt} widths={[480, 800, 1200, 1600]} sizes={sizes} quality={75}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} class:list={['w-full object-cover', className]} />
