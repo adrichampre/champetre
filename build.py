@@ -218,6 +218,7 @@ def pages(lang):
         form = (
             f'<form id="booking" action="https://formsubmit.co/{CONTACT_EMAIL}" method="post" '
             f'data-ajax="https://formsubmit.co/ajax/{CONTACT_EMAIL}" '
+            f'data-sending="{escape(t("Envoi en cours, merci de patienter…", "Sending, please wait…"))}" '
             f'data-ok="{escape(t("Merci ! Votre demande est envoyée, nous vous répondons rapidement. La réservation sera confirmée après notre accord.", "Thank you! Your request has been sent and we will reply soon. The booking is confirmed only once we accept it."))}" '
             f'data-error="{escape(t("L’envoi a échoué. Merci de nous écrire ou de nous appeler directement.", "Sending failed. Please email or call us directly."))}" '
             f'data-capacity="{escape(t("Ce logement accueille au maximum {n} personnes.", "This rental sleeps {n} people at most."))}">'
