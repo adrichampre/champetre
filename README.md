@@ -3,6 +3,17 @@
 Site des deux locations de Nasbinals, en français et en anglais (`/en/`).
 Astro + React, Tailwind CSS, [shadcn/ui](https://ui.shadcn.com) et `BlurFade` de [Magic UI](https://magicui.design).
 
+## Deux versions à comparer
+
+- **A** (`/champetre/`) : sobre, style magazine. Fichiers dans `src/views/`, `src/layouts/`, `src/components/`.
+- **B** (`/champetre/v2/`) : « La ligne d'horizon », animée. Fichiers dans `src/v2/`.
+
+Le bouton « Version A / B » en bas de page passe de l'une à l'autre. Les textes, prix et photos sont
+communs (`src/content.ts`, `src/assets/`) : une modification vaut pour les deux, et `npm run deploy`
+les publie ensemble.
+
+Une fois le choix fait, supprimer la version écartée et `src/components/VersionSwitch.astro`.
+
 ## Modifier le site
 
 Il faut Node 22 (`nvm use`), puis `npm install` la première fois.

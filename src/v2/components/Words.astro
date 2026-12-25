@@ -1,0 +1,8 @@
+---
+/** Un titre dont chaque mot s'allume au défilement ; lisible tel quel sans JavaScript. */
+interface Props { text: string; class?: string }
+const { text, class: className } = Astro.props;
+---
+<p class:list={[className]} data-words>
+  {text.split(' ').map((word, i) => <Fragment>{i > 0 && ' '}<span data-word>{word}</span></Fragment>)}
+</p>

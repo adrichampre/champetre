@@ -1,0 +1,86 @@
+---
+import '@/v2/styles/theme.css';
+import VersionSwitch from '@/components/VersionSwitch.astro';
+import Horizon from '@/v2/components/Horizon.astro';
+import MobileNav from '@/v2/components/MobileNav';
+import { asset, BRAND, CONTACT_EMAIL, CONTACT_PHONE, href, nav, translator, type Lang, type Slug } from '@/v2/content';
+
+interface Props { lang: Lang; slug: Slug; title: string; description: string; image: string }
+const { lang, slug, title, description, image } = Astro.props;
+const t = translator(lang);
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(href(lang, slug));
+const links = nav.map((item) => ({ href: href(lang, item.slug), label: item[lang], current: item.slug === slug }));
+const booking = { href: href(lang, 'reserver'), label: t('Réserver', 'Book') };
+const language = { href: href(other, slug), label: t('English', 'Français'), lang: other };
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title} · {BRAND}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="fr" href={absolute(href('fr', slug))} />
+  <link rel="alternate" hreflang="en" href={absolute(href('en', slug))} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={BRAND} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={absolute(image)} />
+  <meta property="og:locale" content={t('fr_FR', 'en_GB')} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1c3a70" />
+  <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+</head>
+<body>
+  <a href="#contenu" class="bg-gentian text-basalt sr-only z-50 rounded-full px-5 py-3 font-bold focus:not-sr-only focus:fixed focus:top-3 focus:left-3">{t('Aller au contenu', 'Skip to content')}</a>
+  <header class="site-header on-dark">
+    <div class="shell flex h-(--header-h) items-center justify-between gap-4">
+      <a href={href(lang, 'index')} class="big flex min-w-0 items-center gap-2 text-base max-[400px]:text-sm md:text-xl">
+        <svg class="text-gentian h-3.5 w-7 shrink-0 fill-current md:h-4 md:w-8" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100L0 18L60 14L180 5L340 0L480 4L620 20L800 60L920 89L1000 99V100Z" /></svg>
+        <span class="truncate">{BRAND}</span>
+      </a>
+      <nav class="hidden items-center gap-8 lg:flex" aria-label={t('Navigation principale', 'Main navigation')}>
+        {links.map((l) => (
+          <a href={l.href} aria-current={l.current ? 'page' : undefined} class="decoration-gentian font-semibold decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline">{l.label}</a>
+        ))}
+        <a href={language.href} hreflang={language.lang} lang={language.lang} class="underline-offset-8 hover:underline">{language.label}</a>
+        <a href={booking.href} class="cta min-h-11! text-base!">{booking.label}</a>
+      </nav>
+      <div class="lg:hidden">
+        <MobileNav client:load links={links} booking={booking} language={language} labels={{ open: t('Ouvrir le menu', 'Open menu'), close: t('Fermer le menu', 'Close menu'), title: 'Menu' }} />
+      </div>
+    </div>
+  </header>
+  <main id="contenu"><slot /></main>
+  <footer class="on-dark bg-basalt relative text-white">
+    <div class="text-basalt pointer-events-none absolute inset-x-0 bottom-full"><Horizon /></div>
+    <div class="shell pt-16 pb-24">
+      <div class="flex flex-col justify-between gap-10 md:flex-row">
+        <div>
+          <p class="big text-2xl">{BRAND}</p>
+          <p class="mt-1">Nasbinals, Lozère</p>
+        </div>
+        <ul class="space-y-2">
+          <li><a class="link" href={`tel:${CONTACT_PHONE.replaceAll(' ', '')}`}>{CONTACT_PHONE}</a></li>
+          <li><a class="link break-all" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+        </ul>
+        <ul class="space-y-2">
+          <li><a class="link" href={href(lang, 'mentions')}>{t('Mentions légales et confidentialité', 'Legal notice and privacy')}</a></li>
+          <li><a class="link" href={`${href(lang, 'mentions')}#photos`}>{t('Crédits photos', 'Photo credits')}</a></li>
+        </ul>
+      </div>
+      <svg class="mt-14 block h-auto w-full" viewBox="0 0 1000 130" aria-hidden="true">
+        <text x="0" y="118" textLength="1000" lengthAdjust="spacingAndGlyphs" style="font-family:var(--font-heading);font-weight:900;font-stretch:125%;font-size:150px;fill:var(--gentian)">CHAMP'HÊTRE</text>
+      </svg>
+    </div>
+  </footer>
+  <VersionSwitch current="b" lang={lang} slug={slug} />
+  <script>import '@/v2/scripts/motion';</script>
+</body>
+</html>

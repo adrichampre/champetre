@@ -27,7 +27,9 @@ function Field({ id, label, error, children, wide }: {
 
 const control = 'h-12 w-full text-lg md:text-lg';
 
-export default function BookingForm({ lang, email, privacyHref }: { lang: Lang; email: string; privacyHref: string }) {
+export default function BookingForm({ lang, email, privacyHref, submitClass = 'text-foreground h-12 px-6 text-lg font-bold' }: {
+  lang: Lang; email: string; privacyHref: string; submitClass?: string;
+}) {
   const t = translator(lang);
   const locale = lang === 'fr' ? fr : enGB;
   const [rental, setRental] = useState<keyof typeof rentals>('gite');
@@ -111,7 +113,7 @@ export default function BookingForm({ lang, email, privacyHref }: { lang: Lang; 
         <NativeSelect id="logement" name="logement" value={rental} onChange={(e) => setRental(e.target.value as keyof typeof rentals)} className="w-full [&_select]:h-12 [&_select]:text-lg">
           {Object.values(rentals).map((r) => (
             <NativeSelectOption key={r.slug} value={r.slug}>
-              {t(...r.name)} ({r.capacity} {t('personnes maximum', 'people maximum')})
+              {t(...r.name)} ({r.capacity} {t('pers. max.', 'guests max.')})
             </NativeSelectOption>
           ))}
         </NativeSelect>
@@ -171,7 +173,7 @@ export default function BookingForm({ lang, email, privacyHref }: { lang: Lang; 
         <a href={privacyHref} className="link">{t('Confidentialité', 'Privacy')}</a>
       </p>
       <div className="sm:col-span-2">
-        <Button type="submit" disabled={status === 'sending'} className="text-foreground h-12 px-6 text-lg font-bold">
+        <Button type="submit" disabled={status === 'sending'} className={submitClass}>
           {t('Envoyer la demande', 'Send request')}
         </Button>
         <p role="status" className={message ? 'bg-secondary mt-4 rounded-sm px-4 py-3' : ''}>

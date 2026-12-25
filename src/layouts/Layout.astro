@@ -1,6 +1,7 @@
 ---
 import '@/styles/theme.css';
 import MobileNav from '@/components/MobileNav';
+import VersionSwitch from '@/components/VersionSwitch.astro';
 import { asset, BRAND, CONTACT_EMAIL, CONTACT_PHONE, href, INDEXABLE, nav, translator, type Lang, type Slug } from '@/content';
 
 interface Props { lang: Lang; slug: Slug; title: string; description: string; image: string }
@@ -53,7 +54,7 @@ const language = { href: href(other, slug), label: t('English', 'Français'), la
     </div>
   </header>
   <main id="contenu"><slot /></main>
-  <footer class="bg-basalt mt-24 py-14 text-white">
+  <footer class="bg-basalt mt-24 pt-14 pb-28 text-white">
     <div class="shell flex flex-col justify-between gap-8 md:flex-row">
       <div>
         <p class="font-heading text-2xl font-bold">{BRAND}</p>
@@ -67,5 +68,6 @@ const language = { href: href(other, slug), label: t('English', 'Français'), la
       </ul>
     </div>
   </footer>
+  <VersionSwitch current="a" lang={lang} slug={slug} />
 </body>
 </html>

@@ -1,0 +1,31 @@
+---
+import { getImage } from 'astro:assets';
+import Layout from '@/v2/layouts/Layout.astro';
+import { rentals, translator, type Lang, type Slug } from '@/v2/content';
+import { photo } from '@/photos';
+import Booking from '@/v2/views/Booking.astro';
+import Discover from '@/v2/views/Discover.astro';
+import Home from '@/v2/views/Home.astro';
+import Legal from '@/v2/views/Legal.astro';
+import Rental from '@/v2/views/Rental.astro';
+
+const { lang, slug } = Astro.props as { lang: Lang; slug: Slug };
+const t = translator(lang);
+const pages: Record<Slug, { title: string; description: string; image: string }> = {
+  index: { title: t('Gîtes à Nasbinals', 'Holiday rentals in Nasbinals'), description: t("Deux locations de vacances à Nasbinals, sur l'Aubrac, en réservation directe.", 'Two holiday rentals in Nasbinals, on the Aubrac plateau, booked directly.'), image: 'aubrac-plateau' },
+  gite: { title: t(...rentals.gite.name), description: t(...rentals.gite.summary), image: rentals.gite.cover },
+  ferme: { title: t(...rentals.ferme.name), description: t(...rentals.ferme.summary), image: rentals.ferme.cover },
+  decouvrir: { title: t('Autour de Nasbinals', 'Around Nasbinals'), description: t("Cascade du Déroc, lacs, randonnées et burons autour de Nasbinals.", "Déroc waterfall, lakes, walks and shepherds' huts around Nasbinals."), image: 'aubrac-buron' },
+  reserver: { title: t('Demander une réservation', 'Request a booking'), description: t('Envoyez vos dates pour le gîte ou le logement à la ferme à Nasbinals.', 'Send your dates for the village house or the farm flat in Nasbinals.'), image: 'aubrac-plateau' },
+  mentions: { title: t('Mentions légales', 'Legal notice'), description: t('Éditeur, hébergeur, données personnelles et crédits photos.', 'Publisher, host, personal data and photo credits.'), image: 'aubrac-plateau' },
+};
+const page = pages[slug];
+const social = await getImage({ src: photo(page.image), width: 1200, format: 'jpg' });
+---
+<Layout lang={lang} slug={slug} title={page.title} description={page.description} image={social.src}>
+  {slug === 'index' && <Home lang={lang} />}
+  {(slug === 'gite' || slug === 'ferme') && <Rental lang={lang} rental={slug} />}
+  {slug === 'decouvrir' && <Discover lang={lang} />}
+  {slug === 'reserver' && <Booking lang={lang} />}
+  {slug === 'mentions' && <Legal lang={lang} />}
+</Layout>

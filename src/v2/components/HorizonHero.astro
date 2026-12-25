@@ -1,0 +1,35 @@
+---
+/** Accueil : la photo du plateau en deux calques, avec le nom géant derrière la colline. */
+import { getImage } from 'astro:assets';
+import { hero, href, translator, type Lang } from '@/v2/content';
+import { photo } from '@/photos';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = translator(lang);
+const widths = [640, 960, 1280, 1600];
+// Sous l'horizon, la photo est masquée par le calque détouré : le calque du fond ne garde que le ciel (45 % du haut).
+const [sky, land] = await Promise.all([
+  getImage({ src: photo(hero.photo), widths, width: 1600, height: hero.cutout ? 483 : 1074, fit: 'cover', position: 'top', format: 'webp', quality: 70 }),
+  hero.cutout ? getImage({ src: photo(hero.cutout), widths, width: 1600, format: 'webp', quality: 70 }) : undefined,
+]);
+---
+<div class="horizon-wrap">
+  <section class="horizon on-dark text-white" data-horizon style={`--sky-top:${hero.skyTop};--peak:${hero.horizonAt}`}>
+    <div class="horizon__head shell pt-[calc(var(--header-h)+0.75rem)] landscape:flex landscape:items-end landscape:justify-between landscape:gap-8">
+      <div>
+        <h1 class="text-[2.6rem]! leading-[1.02]! landscape:text-[clamp(1.75rem,0.4rem+2.3vw,2.4rem)]! landscape:leading-tight!">{t(...hero.title)}</h1>
+        <p class="mt-4 max-w-md text-lg landscape:mt-1 landscape:max-w-3xl landscape:text-base">{t(...hero.intro)}</p>
+      </div>
+      <a href={href(lang, 'reserver')} class="cta mt-6 shrink-0 landscape:mt-0">{t('Demander une réservation', 'Request a booking')}</a>
+    </div>
+    <img class="horizon__sky" data-land src={sky.src} srcset={sky.srcSet.attribute} sizes="100vw" width="1600" height={hero.cutout ? 483 : 1074} alt={t(...hero.alt)} fetchpriority="high" />
+    {hero.word && (
+      <div class="horizon__word" data-sink aria-hidden="true">
+        <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+          <text x="0" y="198" textLength="1000" lengthAdjust="spacingAndGlyphs">{hero.word}</text>
+        </svg>
+      </div>
+    )}
+    {land && <img class="horizon__land" data-land src={land.src} srcset={land.srcSet.attribute} sizes="100vw" width="1600" height="1074" alt="" fetchpriority="high" />}
+  </section>
+</div>

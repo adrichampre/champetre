@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '@/photos';
+
+interface Props { name: string; alt: string; class?: string; sizes?: string; eager?: boolean; transition?: string }
+const { name, alt, class: className, sizes = '100vw', eager = false, transition } = Astro.props;
+---
+<Image src={photo(name)} alt={alt} widths={[480, 800, 1200, 1600]} sizes={sizes} quality={75}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} class:list={['w-full object-cover', className]}
+  style={transition ? `view-transition-name:${transition}` : undefined} />

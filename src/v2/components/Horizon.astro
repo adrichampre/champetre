@@ -1,0 +1,9 @@
+---
+/** Ligne d'horizon relevée sur la photo du plateau, utilisée pour enchaîner les sections. */
+interface Props { class?: string; flip?: boolean }
+const { class: className, flip = false } = Astro.props;
+const d = 'M0 100L0 18L60 14L120 10L180 5L240 3L280 1L340 0L440 1L480 4L520 9L540 13L560 12L620 20L680 33L740 44L800 60L860 75L920 89L960 98L1000 99V100Z';
+---
+<svg class:list={['horizon-line', className]} viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d={d} transform={flip ? 'matrix(-1 0 0 1 1000 0)' : undefined} />
+</svg>

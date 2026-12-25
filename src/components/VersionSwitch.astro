@@ -1,0 +1,34 @@
+---
+import { versionHref, type Version } from '@/versions';
+
+interface Props { current: Version; lang: 'fr' | 'en'; slug: string }
+const { current, lang, slug } = Astro.props;
+const label = lang === 'fr' ? 'Choisir la version du site' : 'Choose the site design';
+---
+<nav class="version-switch" aria-label={label}>
+  <span>{lang === 'fr' ? 'Version' : 'Design'}</span>
+  {(['a', 'b'] as const).map((v) => (
+    <a href={versionHref(v, lang, slug)} aria-current={v === current ? 'true' : undefined}>{v.toUpperCase()}</a>
+  ))}
+</nav>
+
+<script>
+  // Conserve le logement choisi et la section affichée en changeant de version.
+  document.querySelector('.version-switch')?.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    if (link) link.href = link.pathname + location.search + location.hash;
+  });
+</script>
+
+<style>
+  .version-switch {
+    position: fixed; z-index: 40; left: 50%; bottom: calc(0.75rem + env(safe-area-inset-bottom)); translate: -50% 0;
+    display: flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.25rem 0.25rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.35); border-radius: 999px; background: #16181d; color: #fff;
+    font: 700 0.95rem/1 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 20px rgb(0 0 0 / 0.3);
+  }
+  span { margin-right: 0.35rem; }
+  a { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; border-radius: 999px; color: #fff; text-decoration: none; }
+  a[aria-current] { background: #fff; color: #16181d; }
+  a:focus-visible { outline: 3px solid #fbd13b; outline-offset: 2px; }
+</style>

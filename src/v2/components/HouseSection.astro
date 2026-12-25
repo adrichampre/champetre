@@ -1,0 +1,34 @@
+---
+/** Coupe de la maison : les étages du gîte, du toit au rez-de-chaussée. */
+import { translator, type Lang, type Rental } from '@/v2/content';
+
+interface Props { lang: Lang; rooms: NonNullable<Rental['rooms']> }
+const { lang, rooms } = Astro.props;
+const t = translator(lang);
+
+// Ordre de haut en bas ; le palier se dessine sous les chambres du 2e étage.
+const rank = ['2e étage', 'Palier', '1er étage', 'Rez-de-chaussée'];
+const floors = Map.groupBy(rooms, ([place]) => place[0]);
+const levels = [...floors].sort(([a], [b]) => rank.indexOf(a) - rank.indexOf(b));
+---
+<div class="mx-auto max-w-5xl">
+  <svg class="-mb-px block h-auto w-full" viewBox="0 0 1000 230" aria-hidden="true">
+    <path d="M760 50h70v80h-70z" fill="var(--basalt)" />
+    <path d="M0 230L500 12l500 218z" fill="var(--basalt)" />
+    <path d="M40 222L500 22l460 200" fill="none" stroke="white" stroke-opacity="0.25" stroke-width="3" />
+    <circle cx="500" cy="142" r="34" fill="var(--gentian)" />
+    <path d="M466 142h68M500 108v68" stroke="var(--basalt)" stroke-width="6" />
+  </svg>
+  <dl class="bg-basalt border-basalt grid gap-1 border-x-8 border-b-8">
+    {levels.map(([, items]) => (
+      <div class="bg-snow text-basalt grid gap-4 p-5 md:grid-cols-[11rem_1fr] md:p-7">
+        <dt class="big text-2xl">{t(...items[0][0])}</dt>
+        <dd>
+          <ul class:list={['grid gap-4', items.length > 1 && 'lg:grid-cols-3']}>
+            {items.map(([, content]) => <li class="border-ochre border-t-4 pt-3">{t(...content)}</li>)}
+          </ul>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</div>

@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme inline {
+  --font-sans: 'Archivo Variable', sans-serif;
+  --font-heading: 'Archivo Variable', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--basalt);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sky-deep: var(--sky-deep);
+  --color-sky-light: var(--sky-light);
+  --color-ochre: var(--ochre);
+  --color-pasture: var(--pasture);
+  --color-basalt: var(--basalt);
+  --color-gentian: var(--gentian);
+  --color-snow: var(--snow);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Couleurs relevées sur place : ciel d'été, murs ocre du gîte, pâturage, gentiane, basalte et neige. */
+:root {
+  --sky-deep: oklch(0.37 0.11 259);
+  --sky-light: oklch(0.86 0.065 245);
+  --ochre: oklch(0.46 0.13 37);
+  --pasture: oklch(0.36 0.07 150);
+  --gentian: oklch(0.87 0.165 93);
+  --basalt: oklch(0.21 0.02 255);
+  --snow: oklch(0.975 0.006 240);
+
+  --background: var(--snow);
+  --foreground: var(--basalt);
+  --popover: oklch(1 0 0);
+  --primary: var(--gentian);
+  --secondary: oklch(0.93 0.018 245);
+  --muted-foreground: oklch(0.44 0.03 255);
+  --destructive: oklch(0.5 0.2 27);
+  --border: oklch(0.86 0.018 245);
+  --input: oklch(0.62 0.03 250);
+  --ring: oklch(0.55 0.16 258);
+  --radius: 0.75rem;
+  --header-h: 4.5rem;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { @apply font-sans scroll-smooth; scroll-padding-top: var(--header-h); }
+  body { @apply bg-background text-foreground text-lg leading-relaxed; }
+  h1, h2, h3 { @apply text-balance; font-stretch: 118%; font-weight: 800; letter-spacing: -0.012em; }
+  h1 { font-size: clamp(2.75rem, 1.4rem + 6vw, 6rem); line-height: 0.96; }
+  h2 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.75rem); line-height: 1; }
+  h3 { @apply text-2xl leading-tight; }
+  p, li, dd { @apply text-pretty; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--gentian); }
+  .on-dark .bg-snow :focus-visible { outline-color: var(--ring); }
+  @media (max-width: 1023px) {
+    html:has(.book-bar) { scroll-padding-bottom: 5rem; }
+  }
+  ::selection { background: var(--gentian); color: var(--basalt); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-7xl px-5 md:px-10; }
+  .link { @apply underline decoration-2 underline-offset-4 hover:decoration-4; }
+  .cta { @apply bg-gentian text-basalt inline-flex min-h-13 items-center justify-center gap-3 rounded-full px-7 text-center text-lg leading-tight font-bold transition-[transform,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:bg-[oklch(0.92_0.14_95)] motion-reduce:transition-none motion-reduce:hover:translate-y-0; }
+  .cta-line { @apply inline-flex min-h-13 items-center justify-center rounded-full border-2 border-current px-7 text-center font-bold transition-colors duration-200 hover:bg-white/10; }
+  .cta-dark { @apply bg-basalt inline-flex min-h-13 items-center justify-center rounded-full px-7 text-center text-lg font-bold text-white transition-transform duration-200 ease-out hover:-translate-y-0.5; }
+  .big { font-stretch: 122%; font-weight: 800; line-height: 1.02; letter-spacing: -0.015em; }
+}
+
+/* Aucune photo d'accueil ne porte de mention ; en portrait, les paysages gardent leur format. */
+.cover { @apply block h-auto w-full object-cover; }
+@media (orientation: landscape) and (min-width: 768px) {
+  .cover { max-height: 92svh; }
+}
+
+/* En-tête : posé sur le ciel, puis fixe et sombre dès qu'on défile. */
+.site-header { @apply absolute inset-x-0 top-0 z-40 text-white; }
+.scrolled .site-header { @apply bg-basalt/95 fixed; animation: header-in 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes header-in { from { transform: translateY(-100%); } }
+
+/* Accueil : le mot géant se lève derrière la colline. */
+.horizon-wrap { container-type: inline-size; }
+.horizon {
+  --img-h: 67.125cqw;
+  --hero-h: max(100svh, 38rem);
+  --word-h: min(12.5cqw, 11.5rem);
+  --land-top: max(calc(var(--hero-h) - 0.9 * var(--img-h)), calc(16rem - var(--peak) * var(--img-h)));
+  position: relative;
+  isolation: isolate;
+  height: var(--hero-h);
+  overflow: hidden;
+  background: linear-gradient(oklch(0.3 0.1 262), oklch(0.42 0.12 260) calc(var(--land-top) * 0.65), var(--sky-top) calc(var(--land-top) + 0.08 * var(--img-h)));
+}
+/* Le zénith reste foncé sous le titre, pour qu'il se lise bien sur le ciel. */
+@media (orientation: landscape) {
+  .horizon::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 17rem;
+    z-index: 0;
+    background: linear-gradient(rgb(18 40 84 / 0.92), rgb(28 62 122 / 0.72) 10rem, transparent);
+  }
+  .horizon__sky { z-index: -1; }
+}
+.horizon__sky, .horizon__land {
+  position: absolute;
+  left: 0;
+  top: var(--land-top);
+  width: 100%;
+  height: auto;
+}
+.horizon__sky { z-index: 0; mask-image: linear-gradient(transparent, #000 52%); }
+.horizon__land { z-index: 2; }
+.horizon__word {
+  position: absolute;
+  z-index: 1;
+  left: 1.5cqw;
+  width: 97cqw;
+  top: calc(var(--land-top) + var(--peak) * var(--img-h) - 0.62 * var(--word-h));
+  height: var(--word-h);
+}
+.horizon__word svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.horizon__word text { fill: var(--gentian); font-family: var(--font-heading); font-weight: 900; font-stretch: 125%; font-size: 272px; }
+.horizon__head { position: relative; z-index: 3; }
+@media (orientation: portrait) {
+  .horizon {
+    --hero-h: max(100svh, 44rem);
+    --word-h: 52cqw;
+    --land-top: calc(var(--hero-h) - var(--img-h));
+  }
+  .horizon__word { top: calc(var(--land-top) + var(--peak) * var(--img-h) - 0.76 * var(--word-h)); }
+  .horizon__word text { font-stretch: 62%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .horizon__word svg { animation: rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+@keyframes rise { from { transform: translateY(75%); } }
+
+/* La silhouette de la colline sert de transition entre les sections. */
+.horizon-line { display: block; width: 100%; height: clamp(2.5rem, 8vw, 8rem); fill: currentColor; margin-bottom: -1px; }
+
+/* Mots qui s'allument au défilement. */
+[data-word] { transition: color 0.35s ease-out; }
+.is-dimmed [data-word] { color: oklch(0.6 0.03 250); }
+.is-dimmed [data-word].is-lit { color: white; }
+
+/* Bandeau de paysages, de l'été (bleu) à l'hiver (neige). */
+.pan { background: color-mix(in oklab, var(--sky-light), var(--snow) calc(var(--season, 0) * 100%)); }
+.pan__track {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  padding: 0 1.25rem 1.5rem;
+}
+.pan__item { flex: none; scroll-snap-align: start; width: min(84vw, 44rem); }
+.pan.is-pinned .pan__stick { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-block: var(--header-h) 1rem; }
+.pan.is-pinned .pan__track { overflow: visible; scroll-snap-type: none; padding-inline: max(2.5rem, calc((100vw - 80rem) / 2 + 2.5rem)); }
+.pan.is-pinned .pan__item { width: auto; }
+.pan.is-pinned .pan__item img { height: min(58svh, 34rem); width: auto; max-width: none; }
+
+/* Paysages empilés comme des cartes (grands écrans). */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .stack > * { position: sticky; top: 0; min-height: 100svh; }
+}
+
+/* Barre de réservation sur mobile, après la photo. */
+.book-bar { @apply bg-basalt fixed inset-x-0 bottom-0 z-30 text-white lg:hidden; padding-bottom: env(safe-area-inset-bottom); visibility: hidden; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.3s; }
+.scrolled .book-bar { visibility: visible; transform: none; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (max-width: 1023px) {
+  body:has(.book-bar) footer { padding-bottom: 7rem; }
+}
+
+/* Passage d'une page à l'autre : la photo du logement glisse vers sa page. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+::view-transition-group(*) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }

@@ -1,0 +1,7 @@
+---
+import Page from '@/v2/views/Page.astro';
+
+export const getStaticPaths = () =>
+  ['index', 'gite', 'ferme', 'decouvrir', 'reserver', 'mentions'].map((page) => ({ params: { page } }));
+---
+<Page lang="en" slug={Astro.params.page} />

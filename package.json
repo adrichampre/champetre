@@ -15,6 +15,7 @@
   "dependencies": {
     "@astrojs/react": "^7.1.11",
     "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/alegreya": "^5.3.1",
     "@fontsource/alegreya-sans": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",

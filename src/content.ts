@@ -1,4 +1,5 @@
 // Tous les textes du site. Chaque texte est donné en français puis en anglais.
+import { versionHref } from '@/versions';
 
 /** Adresse affichée sur le site et utilisée par le bouton de secours (adresse de test). */
 export const CONTACT_EMAIL = 'adrien.champredonde@gmail.com';
@@ -19,7 +20,7 @@ export type Slug = 'index' | 'gite' | 'ferme' | 'decouvrir' | 'reserver' | 'ment
 export const translator = (lang: Lang) => (fr: string, en: string) => (lang === 'fr' ? fr : en);
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-export const href = (lang: Lang, slug: Slug) => `${base}${lang === 'en' ? 'en/' : ''}${slug}.html`;
+export const href = (lang: Lang, slug: Slug) => versionHref('a', lang, slug);
 export const asset = (path: string) => `${base}${path}`;
 
 export const nav: { slug: Slug; fr: string; en: string }[] = [
@@ -57,6 +58,72 @@ export const credits: Record<string, { title: Pair; author: string; licence: str
 };
 
 type Pair = [fr: string, en: string];
+
+/**
+ * Grande image d'accueil : le mot géant passe derrière la colline.
+ * `cutout` est la même photo détourée (tout ce qui est sous l'horizon) ; `skyTop` est la couleur du haut du ciel.
+ * `horizonAt` : hauteur du sommet de la colline dans la photo (0 = en haut, 1 = en bas).
+ */
+export const hero = {
+  photo: 'aubrac-plateau',
+  cutout: 'aubrac-plateau-sol',
+  word: 'AUBRAC',
+  skyTop: '#6ba3ed',
+  horizonAt: 0.273,
+  alt: ['Vaches Aubrac sur le plateau, près de Rieutort', 'Aubrac cattle on the plateau near Rieutort'] as Pair,
+  title: ["Deux gîtes à Nasbinals, sur l'Aubrac", 'Two places to stay on the Aubrac plateau'] as Pair,
+  intro: [
+    'Un gîte au village de Nasbinals et un logement à la ferme, à réserver directement auprès de vos hôtes.',
+    'A house in the village of Nasbinals and a flat on the farm, booked directly with your hosts.',
+  ] as Pair,
+};
+
+/** Grandes phrases de l'accueil, sous la photo. */
+export const manifesto: Pair = [
+  'Une maison de pierre au village de Nasbinals. Un deux-pièces au cœur de notre exploitation. Entre les deux, quatre kilomètres de plateau.',
+  'A stone house in the village of Nasbinals. A two-room flat in the heart of our farm. Between them, four kilometres of plateau.',
+];
+
+/** Paysages qui défilent sur l'accueil, de l'été à l'hiver. */
+export const panorama: { photo: string; caption: Pair }[] = [
+  { photo: 'aubrac-buron', caption: ["Les vaches Aubrac près d'un buron", "Aubrac cattle near a shepherds' hut"] },
+  { photo: 'aubrac-cascade', caption: ['La cascade du Déroc', 'Déroc waterfall'] },
+  { photo: 'ferme-cascade', caption: ['La cascade du Déroc vue du ciel', 'Déroc waterfall from above'] },
+  { photo: 'aubrac-lac', caption: ['Le lac de Saint-Andéol', 'Lake Saint-Andéol'] },
+  { photo: 'aubrac-hiver', caption: ["La route des lacs en hiver", 'The lake road in winter'] },
+];
+
+export const places: { photo: string; title: Pair; text: Pair }[] = [
+  {
+    photo: 'aubrac-cascade',
+    title: ['La cascade du Déroc', 'Déroc waterfall'],
+    text: ["Une chute d'eau au milieu des orgues de basalte, tout près de Nasbinals.", 'A waterfall among basalt columns, very close to Nasbinals.'],
+  },
+  {
+    photo: 'aubrac-lac',
+    title: ["Les lacs de l'Aubrac", 'The Aubrac lakes'],
+    text: ['Saint-Andéol, Souveyrols, Salhiens : des lacs naturels posés sur le plateau.', 'Saint-Andéol, Souveyrols, Salhiens: natural lakes set on the plateau.'],
+  },
+  {
+    photo: 'aubrac-hiver',
+    title: ["L'hiver sur le plateau", 'Winter on the plateau'],
+    text: ['Raquettes et ski de fond lorsque la neige est là.', 'Snowshoeing and cross-country skiing when there is snow.'],
+  },
+];
+
+export const activities: Pair[] = [
+  ['Randonner sur les GR, dont le GR65 vers Saint-Jacques-de-Compostelle', 'Walk the long-distance trails, including the GR65 to Santiago de Compostela'],
+  ["Visiter l'église romane de Nasbinals", 'Visit the Romanesque church of Nasbinals'],
+  ['Depuis le gîte : pêche sur place, équitation à 500 m, ski de piste et de fond à 3 km', 'From the village house: fishing on the doorstep, horse riding 500 m away, downhill and cross-country skiing 3 km away'],
+  ['Déguster un aligot dans un buron, ancienne maison de berger', "Taste aligot in a buron, an old shepherds' hut"],
+  ["Goûter la viande d'Aubrac, la charcuterie et le pain du village", 'Enjoy Aubrac beef, local cured meats and village bread'],
+];
+
+export const bookingSteps: [title: Pair, text: Pair][] = [
+  [['Vous envoyez vos dates', 'Send us your dates'], ['Avec le nombre de voyageurs, depuis le formulaire ou par téléphone.', 'With the number of guests, using the form or by phone.']],
+  [['Nous vous répondons', 'We reply'], ['Disponibilité, prix et conditions de location.', 'Availability, price and rental terms.']],
+  [['Vous décidez', 'You decide'], ['La réservation est confirmée quand nous sommes d’accord. Aucun paiement en ligne.', 'The booking is confirmed once we both agree. No online payment.']],
+];
 
 export type Rental = {
   slug: 'gite' | 'ferme';

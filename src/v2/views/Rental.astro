@@ -1,0 +1,104 @@
+---
+import { getImage } from 'astro:assets';
+import Gallery from '@/v2/components/Gallery';
+import HouseSection from '@/v2/components/HouseSection.astro';
+import Photo from '@/v2/components/Photo.astro';
+import Words from '@/v2/components/Words.astro';
+import { href, rentals, translator, type Lang } from '@/v2/content';
+import { photo } from '@/photos';
+
+const { lang, rental } = Astro.props as { lang: Lang; rental: 'gite' | 'ferme' };
+const t = translator(lang);
+const r = rentals[rental];
+const bookingHref = `${href(lang, 'reserver')}?logement=${rental}`;
+const band = rental === 'gite' ? 'bg-ochre' : 'bg-pasture';
+const photos = await Promise.all(r.photos.map(async ([file, caption]) => {
+  const source = photo(file);
+  const [full, thumb, small] = await Promise.all(
+    [1600, 800, 480].map((width) => getImage({ src: source, width: Math.min(width, source.width), format: 'webp', quality: 75 })),
+  );
+  return { full: full.src, thumb: thumb.src, small: small.src, srcSet: `${small.src} 480w, ${thumb.src} 800w`, caption: t(...caption) };
+}));
+---
+<section class:list={['on-dark pt-[calc(var(--header-h)+2rem)] pb-10 text-white md:pb-14', band]}>
+  <div class="shell">
+    <h1 class="max-w-5xl">{t(...r.name)}</h1>
+    <div class="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <p class="max-w-2xl text-xl md:text-2xl">{t(...r.summary)}</p>
+      <div class="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="#tarifs" class="big link text-xl tabular-nums">{t(...r.price.headline)}</a>
+        <a href={bookingHref} class="cta">{t('Demander une réservation', 'Request a booking')}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<Photo name={r.cover} alt={t(...r.name)} class="cover" transition={`cover-${rental}`} eager />
+
+<section class="bg-snow py-20 md:py-28">
+  <div class="shell">
+    <dl class="grid grid-cols-2 gap-x-6 gap-y-8 tabular-nums md:grid-cols-3 lg:flex lg:justify-between">
+      {r.facts.map(([label, value]) => (
+        <div class="border-basalt flex flex-col-reverse border-t-2 pt-3 lg:min-w-28">
+          <dt class="text-muted-foreground text-base">{t(...label)}</dt>
+          <dd class="big text-3xl md:text-5xl">{t(...value)}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="mt-16 flex flex-col gap-4 md:flex-row md:items-center md:gap-10">
+      <p class="big text-7xl tabular-nums md:text-8xl">{t(...r.rating.score)}<span class="text-muted-foreground text-4xl">/5</span></p>
+      <p class="max-w-md text-xl">{t('Note des voyageurs', 'Guest rating')} {t(...r.rating.sources)}</p>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark bg-basalt py-24 text-white md:py-32">
+  <div class="shell">
+    <Words text={t(...r.description)} class="big max-w-6xl text-[clamp(1.75rem,0.9rem+3.2vw,3.5rem)]" />
+    <h2 class="mt-24 mb-10">{t('Les lieux en images', 'A look inside')}</h2>
+    <Gallery client:visible photos={photos} labels={{ title: t(...r.name), close: t('Fermer', 'Close'), previous: t('Photo précédente', 'Previous photo'), next: t('Photo suivante', 'Next photo'), open: t('Agrandir', 'Enlarge'), thumbnails: t('Choisir une photo', 'Choose a photo') }} />
+  </div>
+</section>
+
+{r.rooms && (
+  <section class="bg-ochre text-white">
+    <div class="shell on-dark py-24 md:py-32">
+      <h2 class="mb-12 text-center">{t('Les chambres et les pièces', 'Bedrooms and rooms')}</h2>
+      <HouseSection lang={lang} rooms={r.rooms} />
+    </div>
+  </section>
+)}
+
+<section class="shell py-24 md:py-32">
+  <h2 class="mb-12">{t('Équipements', 'Amenities')}</h2>
+  <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none">
+    {r.amenities.map(([group, items]) => (
+      <div>
+        <h3 class="border-basalt border-b-2 pb-3">{t(...group)}</h3>
+        <ul class="mt-4 space-y-2">{items.map((item) => <li>{t(...item)}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section id="tarifs" class="bg-gentian text-basalt py-24 md:py-36">
+  <div class="shell">
+    <h2>{t('Tarifs et disponibilités', 'Rates and availability')}</h2>
+    <p class="big mt-10 text-[clamp(2.25rem,1rem+5vw,5.5rem)] tabular-nums">{t(...r.price.headline)}</p>
+    <div class="mt-12 grid gap-10 md:grid-cols-12">
+      <ul class="border-basalt divide-basalt/30 divide-y border-y-2 tabular-nums md:col-span-7">
+        {r.price.details.map((detail) => <li class="py-4">{t(...detail)}</li>)}
+      </ul>
+      <div class="md:col-span-5">
+        <p>{t("Prix indicatifs relevés sur les annonces en décembre 2026. Indiquez-nous vos dates : nous vous confirmons le prix, la disponibilité et les conditions, sans engagement de votre part.", 'Indicative prices taken from our listings in December 2026. Send us your dates: we confirm price, availability and terms, with no commitment on your side.')}</p>
+        <a href={bookingHref} class="cta-dark mt-6">{t('Demander une réservation', 'Request a booking')}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="book-bar on-dark">
+  <div class="shell flex items-center justify-between gap-3 py-2">
+    <p class="min-w-0 text-base leading-tight font-semibold tabular-nums">{t(...r.price.headline)}</p>
+    <a href={bookingHref} class="cta min-h-11! shrink-0 px-5! text-base!">{t('Réserver', 'Book')}</a>
+  </div>
+</div>
